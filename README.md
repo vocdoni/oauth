@@ -5,7 +5,7 @@ Vocdoni staff sign in to every internal web tool with their Google
 Connect provider at `https://oauth.vocdoni.org`, and each tool adds a few
 lines with the Go or the Node/TypeScript kit.
 
-- **Service**: [Dex](https://dexidp.io) v2.46.0 with a Google connector
+- **Service**: [Dex](https://dexidp.io) v2.46 with a Google connector
   restricted to `vocdoni.org`, published as `ghcr.io/vocdoni/oauth` and run on
   Railway.
 - **Go kit**: module `github.com/vocdoni/oauth/go`, package `vocauth` ([go/](go/)).
@@ -14,6 +14,8 @@ lines with the Go or the Node/TypeScript kit.
 - **Examples**: [examples/go](examples/go) and [examples/express](examples/express).
 - Tools that cannot change: an oauth2-proxy recipe in [docs/proxy.md](docs/proxy.md)
   (written, untested).
+- **Agent skill**: [skills/vocdoni-internal-oauth](skills/vocdoni-internal-oauth/SKILL.md),
+  the integration guide as a Claude Code skill (see [Add a tool](#add-a-tool)).
 
 How it works: each tool runs the standard authorization code flow with PKCE
 against `oauth.vocdoni.org`, which sends the user to Google. Tools live on
@@ -24,6 +26,15 @@ There is no central logout: signing out of a tool ends that tool's session
 only, and the Google session is not ours to end.
 
 ## Add a tool
+
+A coding agent can do the steps below with the `vocdoni-internal-oauth`
+skill, which also covers other stacks, local development, migrating from a
+shared password and troubleshooting:
+
+```sh
+claude plugin marketplace add vocdoni/skills
+claude plugin install vocdoni-internal-oauth@vocdoni
+```
 
 1. Register the client (one per tool, exact production callback URL):
 
