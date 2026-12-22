@@ -91,7 +91,11 @@ Next.js (App Router) sketch, Node.js runtime:
 // app/auth/[...path]/route.ts
 import { auth } from '@/lib/auth';
 export const runtime = 'nodejs';
-const route = async (req: Request) => (await auth.handle(req)) ?? new Response('Not found', { status: 404 });
+// The limiter keys on ctx.ip: without it every client shares one bucket.
+// Take the entry your proxy appends (the last one), not a client-supplied one.
+const ip = (req: Request) => req.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim();
+const route = async (req: Request) =>
+  (await auth.handle(req, { ip: ip(req) })) ?? new Response('Not found', { status: 404 });
 export { route as GET, route as POST };
 ```
 

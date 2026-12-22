@@ -91,11 +91,12 @@ Sign-out (POST, same origin):
   as the Node kit, so a Go and a Node service on the same host share sessions
   when they share keys.
 
-## Mounting under a prefix or with routers
+## Mounting with routers
 
-The kit's routes are fixed at `/auth/...` relative to the host. If the tool
-lives under a path prefix behind a proxy, strip the prefix before the mux or
-register the callback URL accordingly. With chi, echo or gin, mount
+The kit only works at the host root: `Routes()` matches `/auth/...`,
+`Require` redirects to `/auth/login` and sign-out goes to `/`, all absolute
+paths. A tool under a path prefix (`https://host/tool/`) needs its own host
+name instead. With chi, echo or gin, mount
 `auth.Routes()` as an `http.Handler` on `/auth/*` and wrap protected groups
 with `auth.Require` (they all accept `func(http.Handler) http.Handler`
 middleware or have an adapter).
