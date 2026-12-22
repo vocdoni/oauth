@@ -2,11 +2,11 @@ module github.com/vocdoni/oauth/go
 
 go 1.26.0
 
-toolchain go1.27.3
+toolchain go1.27.5
 
 require (
-	github.com/coreos/go-oidc/v3 v3.21.0
-	golang.org/x/oauth2 v0.37.0
+	github.com/coreos/go-oidc/v3 v3.22.0
+	golang.org/x/oauth2 v0.38.0
 )
 
-require github.com/go-jose/go-jose/v4 v4.1.6 // indirect
+require github.com/go-jose/go-jose/v4 v4.1.8 // indirect
